@@ -1,0 +1,49 @@
+{
+  "agents": [
+    {
+      "agent_id": "69954bdd8731d1e277a7024b",
+      "name": "Chat Support Agent",
+      "agent_type": "json",
+      "accessor": "result",
+      "is_voice": false,
+      "has_knowledge_base": true,
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": false,
+      "image_output": false
+    },
+    {
+      "agent_id": "69954bec75f73199e604a193",
+      "name": "Voice Support Agent",
+      "agent_type": "voice",
+      "accessor": "voice",
+      "is_voice": true,
+      "has_knowledge_base": true,
+      "model": "claude-sonnet-4-5",
+      "provider": "anthropic",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "file_output": false,
+      "image_output": false,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      }
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "69954bbc869797813b0a4660",
+      "rag_name": "omniservebusinessknowledgebasepgm8",
+      "name": "OmniServe Business Knowledge Base",
+      "used_by_agents": [
+        "69954bdd8731d1e277a7024b",
+        "69954bec75f73199e604a193"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "agent_name": "Voice Support Agent",
+  "agent_id": "69954bec75f73199e604a193",
+  "description": "Handles voice-based customer calls by listening to spoken queries, searching the same business knowledge base, and responding with spoken answers in a natural conversational tone",
+  "agent_type": "voice",
+  "accessor": "voice",
+  "has_module_outputs": false,
+  "is_voice": true,
+  "voice_config": {
+    "initiator": "human",
+    "message": "",
+    "language": "English",
+    "voice": "sage"
+  },
+  "connection": {
+    "type": "websocket",
+    "protocol": "wss",
+    "note": "Voice agent uses WebSocket for real-time audio streaming, not HTTP JSON requests"
+  }
+}

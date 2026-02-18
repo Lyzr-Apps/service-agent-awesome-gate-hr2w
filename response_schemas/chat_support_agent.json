@@ -1,0 +1,37 @@
+{
+  "agent_name": "Chat Support Agent",
+  "agent_id": "69954bdd8731d1e277a7024b",
+  "description": "Handles text-based customer queries by searching the business knowledge base, providing answers, troubleshooting steps, and escalation guidance in a conversational chat format",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "result": {
+      "answer": {
+        "type": "string",
+        "description": "The agent's response to the customer query"
+      },
+      "sources": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Knowledge base sources referenced in the answer"
+      },
+      "needs_escalation": {
+        "type": "boolean",
+        "description": "Whether the issue needs human escalation"
+      },
+      "escalation_reason": {
+        "type": "string",
+        "description": "Reason for escalation if applicable"
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "answer": "Thank you for reaching out! Based on our documentation, here is how you can resolve your issue...",
+      "sources": ["FAQ - Account Setup", "Product Guide - Getting Started"],
+      "needs_escalation": false,
+      "escalation_reason": ""
+    }
+  }
+}

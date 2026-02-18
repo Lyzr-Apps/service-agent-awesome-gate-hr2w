@@ -1,0 +1,28 @@
+{
+  "agent_name": "Chat Support Agent",
+  "agent_id": "69954bdd8731d1e277a7024b",
+  "description": "Handles text-based customer queries by searching the business knowledge base, providing answers, troubleshooting steps, and escalation guidance in a conversational chat format",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "answer": "string",
+      "sources": [
+        "string"
+      ],
+      "needs_escalation": "boolean",
+      "escalation_reason": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "answer": "The agent's response to the customer query",
+      "sources": [
+        "sample string"
+      ],
+      "needs_escalation": false,
+      "escalation_reason": "Reason for escalation if applicable"
+    }
+  }
+}

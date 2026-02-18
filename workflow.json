@@ -1,0 +1,62 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Customer Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "chat_agent",
+        "type": "Agent",
+        "label": "Chat Support Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69954bdd8731d1e277a7024b",
+        "agent_type": "json",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "has_knowledge_base": true
+      },
+      {
+        "id": "voice_agent",
+        "type": "Agent",
+        "label": "Voice Support Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69954bec75f73199e604a193",
+        "agent_type": "voice",
+        "model": "claude-sonnet-4-5",
+        "provider": "anthropic",
+        "has_knowledge_base": true,
+        "has_voice": true
+      },
+      {
+        "id": "chat_output",
+        "type": "Output",
+        "label": "Chat Response",
+        "nodeCategory": "end"
+      },
+      {
+        "id": "voice_output",
+        "type": "Output",
+        "label": "Voice Response",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "chat_agent" },
+      { "source": "input_node", "target": "voice_agent" },
+      { "source": "chat_agent", "target": "chat_output" },
+      { "source": "voice_agent", "target": "voice_output" }
+    ],
+    "metadata": {
+      "name": "OmniServe Multi-Channel Support",
+      "description": "Multi-channel customer support system with Chat and Voice agents sharing a common knowledge base",
+      "knowledge_base": {
+        "name": "OmniServe Business Knowledge Base",
+        "rag_id": "69954bbc869797813b0a4660",
+        "rag_name": "omniservebusinessknowledgebasepgm8"
+      }
+    }
+  }
+}
